@@ -1,4 +1,4 @@
-import {shortYear,number,valid,percent,localized,years,owner,channel,domestic,gap,index,find,resolve,address,historyRows,related,matchingSelection} from './model.mjs';
+import {shortYear,number,valid,percent,localized,years,owner,channel,passportRows,gap,index,find,resolve,address,historyRows,related,matchingSelection} from './model.mjs';
 
 const $ = id=>document.getElementById(id);
 const set = (id,value)=>$(id).textContent=value;
@@ -19,7 +19,7 @@ function addLink(id,text,href){
   const a=make('a',text);
   a.href=url.href;
   a.referrerPolicy='no-referrer';
-  $(id).append(a);
+  (typeof id==='string'?$(id):id).append(a);
 }
 async function load(file){
   const response=await fetch('./'+file+'.json');
@@ -103,12 +103,54 @@ function showHistory({service,year,row}){
   }
   set('change','Scale 0–100% · Same standard ID.'+(different?' The wording or channel changes between years. Check both definitions before comparing.':''));
 }
+function showPassports({service,year,item,row}){
+  const list=$('fast');
+  list.replaceChildren();
+  $('domestic').hidden=service.key!=='cic.SRV03049';
+  if($('domestic').hidden)return;
+  set('channelsYear',shortYear(year)+' · Use Fiscal year above to switch all three routes');
+  for (const entry of passportRows(item,fr())){
+    const {id,label,row:s,promise}=entry;
+    const line=make('tr'), title=make('th');
+    title.scope='row';
+    line.append(title);
+    list.append(line);
+    if(!s){
+      title.textContent=label;
+      const missing=make('td','No record in this fiscal year');
+      missing.colSpan=6;
+      line.append(missing);
+      continue;
+    }
+    const pick=button(label,()=>{
+      go({service:service.key,year,standard:id});
+      $('standard').focus();
+    },row.id===id);
+    title.append(pick);
+    if(row.id===id)line.className='selected';
+    const cell=(heading,text)=>{
+      const td=make('td',text);
+      td.dataset.label=heading;
+      line.append(td);
+      return td;
+    };
+    cell('Standard',promise).lang=fr()?'fr':'en';
+    const volume=v=>v==null?'Missing':number(v);
+    cell('Within time / total',volume(s.count)+' / '+volume(s.total));
+    cell('Result',percent(s.actual));
+    cell('Target',percent(s.target));
+    cell('Gap',gap(s));
+    const source=cell('Source','');
+    addLink(source,id,config.sources.standards);
+    source.append(make('br'));
+    addLink(source,'IRCC',loc(s.url));
+  }
+}
 function display(selection) {
   current=selection;
   const {service,year,item,row}=selection;
   closeList();
   $('notice').hidden=true;
-  const passport=service.key==='cic.SRV03049';
   for(const id of ['name','department','standard','notes'])$(id).lang=fr()?'fr':'en';
   set('department',loc(item.org));
   set('name',loc(item.name));
@@ -129,11 +171,7 @@ function display(selection) {
   if(!row)return;
   $('selector').replaceChildren(...item.standards.map((s,i)=>new Option((i+1)+' · '+channel(s.channel)+' · '+loc(s.text),s.id)));
   $('selector').value=row.id;
-  $('fast').replaceChildren();
-  if(passport)for(const [id,label] of domestic){
-    if(item.standards.some(s=>s.id===id))$('fast').append(button(label,()=>go({service:service.key,year,standard:id}),id===row.id));
-  }
-  $('passport').hidden=!passport||year!=='2024-2025'||!domestic.has(row.id);
+  showPassports(selection);
   set('channel',shortYear(year)+' · '+channel(row.channel));
   set('standard',loc(row.text)||'No wording supplied');
   set('result',percent(row.actual));

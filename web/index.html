@@ -42,11 +42,19 @@
     <p id="empty" hidden>This service has no standard in the inventory for this year. Try another year or use the department’s service page.</p>
     <div id="measures">
       <div class="row"><label class="measure" for="selector">Service standard<select id="selector"></select></label></div>
-      <div id="fast" class="pills"></div>
+      <section id="domestic" hidden aria-labelledby="comparison">
+        <h3 id="comparison">Domestic passport applications</h3>
+        <p class="hint" id="scope">Choose a route to read its full definition and history below. Service locations and time limits differ. These are past results for complete applications. Individual waits vary.</p>
+        <table aria-describedby="scope">
+          <caption id="channelsYear"></caption>
+          <thead><tr><th scope="col">Route</th><th scope="col">Standard</th><th scope="col">Within time / total</th><th scope="col">Result</th><th scope="col">Target</th><th scope="col">Gap</th><th scope="col">Source</th></tr></thead>
+          <tbody id="fast"></tbody>
+        </table>
+      </section>
       <div class="sheet">
         <section id="figure" aria-labelledby="standard">
           <p class="kicker" id="channel"></p>
-          <h3 id="standard"></h3>
+          <h3 id="standard" tabindex="-1"></h3>
           <div class="stats"><div>Reported result<strong id="result"></strong></div><div>Target<strong id="target"></strong></div></div>
           <p id="gap" aria-live="polite"></p>
           <p id="volume"></p><p id="flag"></p>
@@ -59,7 +67,6 @@
         </section>
       </div>
       <p class="hint" id="notes"></p>
-      <p class="hint" id="passport" hidden>The Canadian passport example covers complete applications. IRCC rounds its 2024–25 domestic results to 81% at a passport office, 70% at a Service Canada Centre and 65% by mail. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/service-declaration/service-standards.html">Compare the department’s table</a>.</p>
     </div>
     <div id="evidence"></div>
     <div class="actions">

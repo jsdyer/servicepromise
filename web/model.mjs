@@ -9,6 +9,17 @@ export const owner = item => item.key.split('.')[0];
 export const channel = code => ({POST:'Mail',PERSON:'In person',EML:'Email',ONL:'Online',TEL:'Telephone',FAX:'Fax',OTH:'Other'})[code] || code;
 export const domestic = new Map([['STAN00005620','Passport office'],['STAN00005621','Service Canada Centre'],['STAN00005628','By mail']]);
 
+// Keep an absent channel in view. A department may change the wording or omit
+// a standard for one year, so never borrow a duration or result from another.
+export function passportRows(item, fr=false) {
+  return Array.from(domestic, ([id,label])=>{
+    const row=item.standards.find(s=>s.id===id);
+    const wording=localized(row?.text,fr);
+    const duration=wording.match(/[-–—]\s*(\d+ (?:business days?|jours? ouvrables?))\.?\s*$/i);
+    return {id,label,row,promise:duration?.[1]||wording||'Missing'};
+  });
+}
+
 export function gap({actual,target}) {
   if (!valid(actual) || !valid(target)) return 'No comparable percentage';
   const n=Math.abs((actual-target)*100);

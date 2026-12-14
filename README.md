@@ -3,11 +3,11 @@
 [Compare federal service standards](https://coolcode.ca/servicepromise/)
 
 <!-- coolcode:guide -->
-Choose Passports, By mail and 2024–25. IRCC reported processing 490,138 of 758,062 applications within 20 business days, or 64.66% against a 90% target. Select a year to compare the same standard. Search either official language by service name, department or ID. Open a study permit result to check processing estimates by country. A past result cannot predict an individual wait.
+Choose Passports, By mail and 2024–25. IRCC reported processing 490,138 of 758,062 applications within 20 business days, or 64.66% against a 90% target. Switch the fiscal year to compare all three domestic routes side by side. Select a route to review its wording and history. Search either official language by service name, department or ID. Open a study permit result to check processing estimates by country. A past result cannot predict an individual wait.
 <!-- /coolcode:guide -->
 
 The first view uses the [IRCC passport mail record](https://coolcode.ca/servicepromise/#service=cic.SRV03049&year=2024-2025&standard=STAN00005628).
-The 2024–25 passport applications in person (passport office and Service Canada Centre) and by mail have standard IDs STAN00005620, STAN00005621 and STAN00005628 respectively. Compare the rounded rates 81%, 70% and 65% with the [IRCC service standards report](https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/service-declaration/service-standards.html). Other departments may group channels differently. The official passport office finder opens directly at IRCC.
+The 2024–25 passport applications in person (passport office and Service Canada Centre) and by mail have standard IDs STAN00005620, STAN00005621 and STAN00005628 respectively. Compare the rounded rates 81%, 70% and 65% with the [IRCC service standards report](https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/service-declaration/service-standards.html). The comparison uses each year’s own wording and results. The standard ID in each row links to the inventory CSV. Match the ID and fiscal year there, or follow IRCC to the department’s published standards. The table shows a short duration only when it ends the source text after a dash. Other departments may group channels differently. The official passport office finder opens directly at IRCC.
 
 ## Data and interpretation
 
