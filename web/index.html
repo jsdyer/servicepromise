@@ -1,40 +1,80 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>Compare Canadian federal service targets and results · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+<a href="#main" class="skip">Skip to service lookup</a>
+<header>
+  <nav aria-label="Site"><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; guide</a></nav>
+  <p class="kicker">Canada &nbsp; / &nbsp; Federal services</p>
+  <h1>{{TITLE}}</h1>
+  <p class="intro">Which services met their targets? Compare reported results with the standards departments set.</p>
+  {{COMMITMENTS}}
+  <!-- common-use-links -->
+</header>
+<main id="main">
+  <section class="searchbox" aria-label="Find a service">
+    <div class="controls">
+      <label for="query">Service name or ID<input type="search" id="query" placeholder="Search in English or French" autocomplete="off" aria-controls="matches" disabled></label>
+      <label for="org">Department<select id="org" disabled><option value="">All departments</option></select></label>
+      <label for="lang">Record language<select id="lang"><option value="en">English</option><option value="fr">Français</option></select></label>
+      <button id="browse" disabled>Browse all</button>
+    </div>
+    <div class="pills" id="examples" aria-label="Example services"></div>
+    <div id="matches" hidden><p id="found" role="status"></p><div id="list"></div><button id="more" hidden>Show more</button></div>
+  </section>
+  <p id="loading" role="status">Opening the saved federal service inventory…</p>
+  <p id="notice" role="status" hidden></p>
+  <noscript>Enable JavaScript to compare results, or use the inventory links below.</noscript>
+  <article id="detail" hidden>
+    <div class="row">
+      <div><p id="department" class="kicker"></p><h2 tabindex="-1" id="name"></h2></div>
+      <label for="year">Fiscal year<select id="year"></select></label>
+    </div>
+    <div id="links" class="links"></div>
+    <p id="empty" hidden>This service has no standard in the inventory for this year. Try another year or use the department’s service page.</p>
+    <div id="measures">
+      <div class="row"><label class="measure" for="selector">Service standard<select id="selector"></select></label></div>
+      <div id="fast" class="pills"></div>
+      <div class="sheet">
+        <section id="figure" aria-labelledby="standard">
+          <p class="kicker" id="channel"></p>
+          <h3 id="standard"></h3>
+          <div class="stats"><div>Reported result<strong id="result"></strong></div><div>Target<strong id="target"></strong></div></div>
+          <p id="gap" aria-live="polite"></p>
+          <p id="volume"></p><p id="flag"></p>
+        </section>
+        <section class="trend" aria-labelledby="years-title">
+          <h3 id="years-title">Compare fiscal years</h3>
+          <p class="hint">Select a row to inspect the result. The vertical mark shows that year’s target.</p>
+          <div id="years"></div>
+          <p id="change" class="hint"></p>
+        </section>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+      <p class="hint" id="notes"></p>
+      <p class="hint" id="passport" hidden>The Canadian passport example covers complete applications. IRCC rounds its 2024–25 domestic results to 81% at a passport office, 70% at a Service Canada Centre and 65% by mail. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/service-declaration/service-standards.html">Compare the department’s table</a>.</p>
+    </div>
+    <div id="evidence"></div>
+    <div class="actions">
+      <a id="permalink">Link to this result</a>
+      <button id="download">Download selected data</button>
+    </div>
+  </article>
+  <footer>
+    <h2>About the figures</h2>
+    <p id="edition"></p>
+    <p>Fiscal years run from April to March. A service can have several standards, including separate channels. The same ID can change wording or scope. Missing rows and incomplete fiscal years are possible. A past percentage cannot predict an individual wait.</p>
+    <p>Reported result uses the inventory’s performance field. Gaps subtract the target from the result before rounding. The department’s target status is shown as published. Volume units can vary. The totals may count other units besides applications.</p>
+    <p>Source · Treasury Board of Canada Secretariat, <a href="https://open.canada.ca/data/en/dataset/3ac0d080-6149-499a-8b06-7ce5f00ec56c">GC Service Inventory</a>, current-format files beginning in 2023–24. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+    <p>Search and comparisons run in this tab. Links to a result contain public record IDs and the selected year. Your typed search stays out of shared links. Follow a service link to visit its publisher.</p>
+    <p>{{ISSUE_LINK}} · <a href="https://coolcode.ca/">All CoolCode tools</a> · <a href="./status.json">Source check details</a></p>
+  </footer>
+</main>
+</body></html>

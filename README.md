@@ -1,229 +1,54 @@
-# CoolCode browser tool template
+# Service Promise
 
-A starting point for independent tools at `coolcode.ca/<repo>/`: a working local-text
-example, responsive UI, Python standard-library build, Node tests, PR checks and Pages
-publication. No npm install is needed.
-
-## Using the example
+[Compare federal service standards](https://coolcode.ca/servicepromise/)
 
 <!-- coolcode:guide -->
-The page opens with four city names and three cleaned lines. Edit the repeated Halifax entry to see the result change, or replace the example with your own list.
+Choose Passports, By mail and 2024–25. IRCC reported processing 490,138 of 758,062 applications within 20 business days, or 64.66% against a 90% target. Select a year to compare the same standard. Search either official language by service name, department or ID. Open a study permit result to check processing estimates by country. A past result cannot predict an individual wait.
 <!-- /coolcode:guide -->
 
-For a real tool, replace this paragraph with one or two plain-text sentences
-about an example, a limit or how to interpret the results. Keep the source,
-coverage, refresh behaviour and a worked example in this README as appropriate.
-When updating a tool, revise any details its behaviour has changed and keep the
-homepage's shorter data-source sentence in `tool.json` accurate.
-The hub imports the marked note into the catalogue README.
+The first view uses the [IRCC passport mail record](https://coolcode.ca/servicepromise/#service=cic.SRV03049&year=2024-2025&standard=STAN00005628).
+The 2024–25 passport applications in person (passport office and Service Canada Centre) and by mail have standard IDs STAN00005620, STAN00005621 and STAN00005628 respectively. Compare the rounded rates 81%, 70% and 65% with the [IRCC service standards report](https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/service-declaration/service-standards.html). Other departments may group channels differently. The official passport office finder opens directly at IRCC.
 
-## One-time template setup
+## Data and interpretation
 
-Enable **Settings → General → Template repository** here. This repository does not
-need Pages enabled: its workflow builds/tests but intentionally skips deployment.
-New copies also skip deployment until `scripts/init.py` sets the tool ID to match
-their repository name. This lets you create the repo before configuring Pages.
+The [Treasury Board Secretariat GC Service Inventory](https://open.canada.ca/data/en/dataset/3ac0d080-6149-499a-8b06-7ce5f00ec56c) supplies the bilingual current-format service (service.csv) and performance (service-std.csv) files. This tool starts with 2023–24. It excludes the separate 2018–2023 schema. A fiscal year begins April 1. Coverage can change as departments submit revised or incomplete records. A new year can contain a handful of records. Select a service to see its years.
 
-## Start a new tool
+- The collector joins on owner_org, service_id and fiscal_yr, retaining service_standard_id. It preserves IDs as strings and rejects unmatched standards and duplicate compound keys. A service without a reported standard stays searchable.
+- Select a year on the chart to see the wording, service channel, standard ID and two original CSVs. The matching ID can have different definitions in different years. A missing standard breaks the history. A different year in the dropdown can switch to the first available standard with a notice.
+- Percentages use the performance and target fractions. The gap in percentage points is 100 × (performance − target), rounded to two decimals for display. The publisher's target_met code is shown independently. Volume fields are volume_meeting_target and total_volume, with units defined by the service. Missing results remain missing. Percentages above 100% are flagged for review and retained as supplied in the download.
+- The application links to HTTPS pages on Canada.ca and gc.ca hosts when provided. Some rows lack safe links. Visit the inventory for the original fields. French selection changes publisher fields. Interface labels stay in English.
+- Search compares both sets of names, department names, and service and standard IDs after removing accents. The tab loads the same saved dataset for every selection. Typed text stays local. Download selected data saves the chosen service's dated history, selected IDs, source URLs and check metadata. The app does not store searches or require an account. The shared CoolCode header supplies navigation and aggregate page metrics.
 
-1. Select **Use this template → Create a new repository**, choose owner `jsdyer`,
-   a unique lowercase name such as `my-tool`, and public visibility.
-2. Clone the new repository. Use Python 3.12+ and Node 24+.
-3. Set the identity, using a slug that matches the repository name:
+Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The transformed records are an independent presentation. Department pages control current application instructions and eligibility.
 
-```sh
-python3 scripts/init.py my-tool --title "My Tool" --description "Describe what this tool does." --theme clay
-```
+## Link to another tool
 
-Choose a starting palette that suits the subject and varies the look of neighbouring tools.
-`clay` uses warm terracotta, `orchid` uses lavender, `cobalt` pairs blue with gold,
-and `lagoon` pairs deep teal with coral. Clay, orchid and the original `forest` adapt to
-dark mode. Cobalt and lagoon stay dark. Omitting `--theme` preserves the current choice.
-You can also edit `data-theme` directly on the HTML element. Replace the example layout
-and customize the palette in `web/style.css`. Check populated results, labels, focus and
-print output. Give each chart a text equivalent and distinguish series beyond colour.
+The fragment accepts service=DEPARTMENT.SERVICE_ID, optional year=YYYY-YYYY, standard=STANDARD_ID and lang=fr. Missing year selects that service's newest period. An unavailable explicit record shows a notice. An inbound q parameter opens search for a public term, for example [search study permits](https://coolcode.ca/servicepromise/#q=study%20permit).
 
-Review the category, tags and icon in `tool.json`. `access: "browser"` tells the main
-catalogue that the tool works immediately without installation. `--owner` supports a different
-GitHub owner, but only projects owned by `jsdyer` inherit the CoolCode domain.
-
-4. Replace the example in `web/` and its tests. Open the real tool at a phone width. Can a
-   first-time visitor tell what is shown and try the main action? On a map, put the
-   selected place, meaning of the markers and observation date beside the map. On a
-   calculator, a labelled editable example can show the inputs and their result together.
-   If the tool needs the visitor’s own file or a live lookup, identify the input and what
-   they will get before asking for it. Update the privacy explanation, source attribution
-   and README for the finished tool. Keep the commitments link near the introduction on
-   the main page and each common-use page. Publish source and date details beside
-   data-backed results. Label external lookups and explain which inputs they send.
-5. Test and preview:
-
-```sh
-node --test tests/*.test.mjs
-python3 -m unittest discover -s tests -v
-python3 scripts/build.py
-python3 -m http.server 8000 --directory dist
-```
-
-Open `http://localhost:8000/`. The example trims lines, skips blanks and removes exact
-duplicates, preserving first-seen order and capitalization. It processes the text in tab memory. Update that explanation if your app behaves differently.
-
-CI also tests the browser flow and mobile layout at a project subpath. Replace the
-sample assertions in `tests/browser_smoke.py` when implementing your own UI. To run
-that check locally (optional for ordinary preview):
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r tests/browser-requirements.txt
-python3 -m playwright install --with-deps chromium
-python3 tests/browser_smoke.py
-```
-
-Playwright is a test-only dependency; the app and its static build do not use it.
+- [Study permits](https://coolcode.ca/servicepromise/#service=cic.1428&standard=1714), [visitor visas](https://coolcode.ca/servicepromise/#service=cic.1423&standard=1712), [Super Visas](https://coolcode.ca/servicepromise/#service=cic.1423&standard=1713) and [work permits](https://coolcode.ca/servicepromise/#service=cic.SRV03051) pass the correct program to IRCC Processing Time History. Pick a country there to see estimates.
+- [EI](https://coolcode.ca/servicepromise/#service=esdc-edsc.1003&standard=931) links to EI Desk. [Child benefit](https://coolcode.ca/servicepromise/#service=cra-arc.1107) links to the benefit-specific payment calendar.
 
 ## Expand or customize
 
-Every implemented tool should replace this section with its actual configuration
-path and a working example. A small `config.json` can hold default entities,
-query presets, source choices and request limits. Those defaults should be useful
-starting points, while visitors can enter other valid inputs whenever the source
-supports them. Keep provider limits explicit and separate from the starter list.
+Edit web/config.json. Add an object in examples with label and service, optionally year and standard. For example, add {"label":"Work permits","service":"cic.SRV03051"}. The first entry opens on a fresh visit. Any valid identifier in the two files is searchable regardless of the examples. Adjust resultsPerPage with a positive integer. Review sample-specific browser tests if changing the default. To add a cross-tool route edit related() in web/model.mjs and test the receiving tool.
 
-Derive counts, filters and item validation from the current data. Do not require
-exactly the initial number of items. Add a test that expands the configuration,
-and keep historical captures readable when their coverage differs from today's
-watchlist. Display the selected capture date accurately.
+If the publisher changes resource IDs, update both sources URLs and validate headers and channel codes before publication. The minimumServices and minimumStandards checks guard against truncated files. A disappearing year or loss of more than 10% of standards also blocks refresh. Review a schema change before accepting it. Source check time is UTC and separate from fiscal coverage. Git history retains earlier accepted snapshots.
 
-Document which changes need only a normal code push and which also need a data
-refresh. Include the refresh command or exact GitHub workflow and input, followed
-by the publication step. A successful code build need not mean a new collection
-has been fetched. The starter itself has no external collection or refresh.
-
-## Navigation on public pages
-
-Every public page that can be opened directly should show the current tool
-home link and the CoolCode search box. This includes results, records, maps,
-guides and source notes. Keep ordinary HTML links usable without JavaScript.
-
-Run all page generators before `finish_navigation(stage)`. For initialized
-CoolCode projects this adds the finder alone where neither shared bundle
-already supplies it. It leaves visit counting unchanged. Redirects and HTML
-fragments are skipped. Mark isolated inputs, embed-only documents and
-standalone exports with `data-no-coolcode-layout` on the body and leave out
-shared scripts there. Shared navigation hides in frames and print. Verify
-one nested URL on the published site, including keyboard use and mobile width.
-
-## Publish and register
-
-When the actual tool is ready, in the **new tool repository** set **Settings → Pages → Build and deployment →
-Source → GitHub Actions**. Push to `main`, or manually run **Browser tool · Check and
-publish** after enabling Pages. If the initial deployment ran before Pages was enabled,
-enable it and rerun. PRs only check/build and provide a downloadable preview artifact.
-
-Keep `{{VISIT_COUNTER}}` in the page head and `{{ISSUE_LINK}}` in the footer when replacing the starter UI. The build enables these for initialized CoolCode repositories. The shared counter records aggregate opens on coolcode.ca by public tool ID. Toolbox inputs and URL parameters are excluded. The issue link opens a reporting form with the tool already selected.
-
-Keep app-owned asset paths and module imports relative. Check `https://coolcode.ca/my-tool/`.
-Do not add a CNAME or set `coolcode.ca` as this project's custom domain; the account
-site supplies it. Only successful `main` builds deploy.
-
-After verifying the app, copy the reviewed object from `tool.json` into `data/tools.json`
-in [the main site](https://github.com/jsdyer/jsdyer.github.io). Each tool still builds
-independently. The hub generates the visitor Worker ID list, watchdog targets and sitemap; deploy and verify the affected services before considering the release complete. Update the hub record when listing metadata changes; the hub is the
-authority for discovery. Every change must follow the [mandatory lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md). App-only changes may leave integrations unchanged, but this must be checked; documentation, source fields, schedules and registration changes also require the hub update.
-
-The main site separates **Use in your browser** from **Install yourself**. An app
-that asks for a file is still a browser tool. Standalone Linux packages should start
-in their own repositories with their own build/release workflow, rather than copying
-this browser-only scaffold. Their hub record uses `access: "install"`, links to an
-installation guide, and includes `requirements`.
-
-## Files
-
-| Path | Purpose |
-| --- | --- |
-| `tool.json` | Page metadata and a ready-to-copy catalogue record |
-| `web/` | HTML, responsive CSS, DOM interactions and separate model logic |
-| `scripts/build.py` | Escape metadata and build `web/` into `dist/` |
-| `scripts/init.py` | Set a new project's identity |
-| `scripts/add_schedule_guard.py` | Add an opt-in guard for explicitly selected scheduled collectors |
-| `tests/` | Application and builder tests |
-| `.github/workflows/pages.yml` | Check PRs and publish successful main builds |
-| `AGENTS.md` | Instructions for future coding work |
-
-Namespace optional storage as `coolcode:<tool-id>:<key>`; CoolCode paths share a
-browser origin. Don't save pasted text/uploads by default. Document external APIs
-and send only the information needed for the selected action. Never embed secrets.
-
-Scheduled refresh is opt-in. Validate source data before deploying, display its date,
-and preserve the last good deployment on failure. Public-repository schedules can
-stop after 60 days without repository activity.
-
-When adding a collector with `on.schedule`, also keep `workflow_dispatch` available
-for the independent Linux server scheduler. Generate a separate schedule guard,
-listing every scheduled collector in the repository:
+Run these commands with Python 3.12 and Node 24 from the repository root.
 
 ```sh
-python3 scripts/add_schedule_guard.py --repository jsdyer/my-tool .github/workflows/pages.yml
-```
-
-Replace the repository and workflow paths with the real values. Review the generated
-allowlist, commit `.github/workflows/schedule-guard.yml`, and verify its first push
-run. Re-run the command with the complete list when adding, renaming or removing a
-collector. The guard runs weekly, independently of collector failures, and calls
-GitHub's enable-workflow API for those paths and itself. It restores workflows
-disabled for inactivity and preserves manually disabled workflows. It does not
-fetch data, create dummy commits or change source/check timestamps.
-
-This is an interim mitigation: GitHub does not document active-workflow renewal as
-a permanent exemption, and scheduled runs can be delayed or dropped. Register the
-collector and its freshness expectations in the independent server scheduler too.
-Document its real data check, collection and publication steps in the tool README.
-The starter has no scheduled collector and therefore ships no recurring guard job.
-
-Templates don't propagate future edits automatically. Adopt fixes explicitly and
-consider a versioned reusable workflow once several tools confirm the shared process.
-Choose and add the intended software license before distributing a new project.
-
-## Search metadata
-
-Initialize the page title with a concise task phrase, while keeping the creative
-app name in `--title`:
-
-```sh
-python3 scripts/init.py line-cleaner --title "Line Cleaner" --description "Trim lines and remove exact duplicates in your browser." --search-title "Trim Lines & Remove Duplicates"
-```
-
-The build adds static `WebApplication` JSON-LD, a free CAD offer and social metadata.
-For initialized jsdyer tools it also adds the canonical CoolCode URL. Forks and the
-uninitialized template do not claim a CoolCode canonical. Review the application
-category in `scripts/build.py` when adapting the tool; the starter is a utility.
-Do not invent ratings or reviews. Search markup does not guarantee a rich result.
-
-For a saved public dataset, pass Dataset objects to `add_search_metadata` from the
-app builder, with actual source attribution, licence, coverage and download URLs.
-Derive counts and dates from the same snapshot used by the app and show those details
-on the page. Keep source edition, retrieval and page-build time distinct. Omit an
-unknown source modification date instead of setting it to the current build time.
-Read the hub's `docs/search-discovery.md` for the release checklist.
-
-## Publish a preconfigured common-use page
-
-Choose a task that works on arrival. Give it its own HTML title, heading, short description, and a starting result a visitor can change. The starter can build reviewed pages from a repository-level `common-pages/` directory. The optional example under `examples/` cleans a duplicate city list and shows the original and cleaned values in its first HTML response.
-
-To preview the example with the starter application:
-
-```sh
-cp -r examples/common-pages common-pages
+# Optional live update, no key required
+python3 scripts/refresh.py
+# Offline checks and build
+node --test tests/*.test.mjs
+python3 -m unittest discover -s tests -v
 python3 scripts/build.py
-python3 -m http.server 8000 --directory dist
+python3 -m pip install -r tests/browser-requirements.txt
+python3 -m playwright install chromium
+python3 tests/browser_smoke.py
+python3 -m http.server --directory dist 8000
 ```
 
-Open `http://localhost:8000/remove-duplicate-cities/` and edit the list. New tools can use their own calculator, filters and source data in place of this example. For each published page:
+CHROMIUM_PATH can select an existing Chromium executable. The smoke test serves dist/ at /servicepromise/. The build adds shared metadata, then the final site navigation pass. Keep dist/ out of Git.
 
-1. Add its directory slug, task title and description to `common-pages/manifest.json` and its HTML to `common-pages/<slug>.html`. The builder accepts one lowercase slug per page.
-2. Reference shared assets through `{{ASSET_PREFIX}}` in that HTML, retain the root tool ID and reporting placeholders, and use relative links within the tool. The builder generates that page's canonical and social metadata. The primary landing page keeps its existing search title. The root page's `<!-- common-use-links -->` marker renders links to the configured pages.
-3. Test the working preset from its actual directory. Check its static result, editable inputs, canonical, assets and stats ID. A tool that generates its own pages can perform these same checks in its custom builder.
-4. Add a matching entry to the existing tool's hub record in `data/tools.json`, for example `"use_cases": [{"title": "Remove duplicate cities from a list", "path": "remove-duplicate-cities/"}]`. Push the working app, verify the public URL, then publish its catalogue and sitemap entry.
-
-The default build publishes only the main tool. Publishing an example requires explicitly copying or authoring its definitions. Keep personal inputs and transient combinations out of common-use URLs.
+The Pages workflow checks and deploys pushes to main. Pull requests test only. A scheduled run at 09:41 UTC on the fifth of the month, or a manual workflow dispatch on main, downloads both files and runs the checks before the bot persists web/inventory.json and web/status.json and deploys. A failed check leaves the previous publication in place. The separate schedule guard covers pages.yml and itself. Recreate it after renaming the workflow with `python3 scripts/add_schedule_guard.py --repository jsdyer/servicepromise .github/workflows/pages.yml`. Keep the hub catalogue, guide, visitor registration and watchdog probe for status.json checked_at in sync.

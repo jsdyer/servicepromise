@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-14T01:21:47Z",
+  "years": [
+    "2023-2024",
+    "2024-2025",
+    "2025-2026",
+    "2026-2027"
+  ],
+  "services": 1975,
+  "service_years": 4994,
+  "standards": 7025,
+  "organizations": 84,
+  "sha256": {
+    "service": "b109d7ee198aa81c1ce7a325cb9cd90baf5814d2bc3eda7fa1ca14626ee2930f",
+    "standards": "f6b9ac4cf6af6a4cfb5283123ffee2c68fe0e11ce69f874c36bf1b442ae9990b"
+  }
+}

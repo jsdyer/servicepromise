@@ -1,16 +1,45 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "servicepromise",
+  "title": "Service Promise",
+  "description": "Find a Canadian federal service in English or French and compare its published target with results by year and service channel.",
+  "category": "explorers",
+  "tags": [
+    "Canada",
+    "service standards",
+    "GC Service Inventory",
+    "service levels",
+    "passport",
+    "EI",
+    "child benefits",
+    "IRCC",
+    "targets",
+    "performance",
+    "federal services"
+  ],
+  "icon": "calendar-days",
+  "url": "/servicepromise/",
+  "source": "https://github.com/jsdyer/servicepromise",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Treasury Board’s GC Service Inventory supplies annual service records, published targets, reported performance and links to official services.",
+    "cadence": "Monthly",
+    "probes": [
+      {
+        "label": "Federal service results checked",
+        "url": "https://coolcode.ca/servicepromise/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "precision": "minute",
+        "count_at": {
+          "path": [
+            "standards"
+          ],
+          "unit": "standard records"
+        }
+      }
+    ]
   }
 }
