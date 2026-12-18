@@ -17,6 +17,79 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_incidents(browser, base, shots, width):
+    page=browser.new_page(viewport={'width':width,'height':1050})
+    errors=[]
+    page.on('pageerror',lambda err:errors.append(str(err)))
+    page.route('**/assets/tool-metrics.js',lambda r:r.fulfill(body=''))
+    page.goto(base)
+    page.click('a[href="./incidents/"]')
+    expect(page.locator('#reading')).to_have_text('October 2026')
+    expect(page.locator('#tiles strong')).to_have_text(['44.44%','60%','81.82%'])
+    expect(page.locator('#contrast')).to_contain_text('37.38 percentage points lower')
+    expect(page.locator('#inspect')).to_have_text('Inspect row 349')
+    expect(page.locator('#calendar a')).to_have_count(91)
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.screenshot(path=shots/f'incidents-{width}.png',full_page=True)
+    page.click('#calendar a[data-month="2025-10"]')
+    expect(page.locator('#reading')).to_have_text('October 2025')
+    page.select_option('#period','cumulative')
+    expect(page.locator('#tiles strong').first).to_have_text('56.72%')
+    page.reload()
+    expect(page.locator('#period')).to_have_value('cumulative')
+    expect(page.locator('#month')).to_have_value('2025-10')
+    page.click('#annual tbody tr:last-child a')
+    expect(page.locator('#month')).to_have_value('2026-03')
+    expect(page.locator('#tiles strong').first).to_have_text('57.81%')
+    expect(page.locator('#check')).to_contain_text('54.81%')
+    expect(page.locator('#check a')).to_have_attribute('href', 'https://www.canada.ca/en/shared-services/corporate/about-us/transparency/departmental-results-reports/2025-26/departmental-results-report-2025-26.html#fn8-rf')
+    page.select_option('#metric','centres')
+    page.select_option('#month','2026-10')
+    expect(page.locator('#check')).to_contain_text('add to 0')
+    expect(page.locator('#tiles strong').first).to_have_text('1')
+    expect(page.locator('#calendar a[aria-current=true]')).to_contain_text('1!')
+    permalink=page.url
+    page.click('#inspect')
+    assert page.url==permalink
+    expect(page.locator('#row-title')).to_have_text('English CSV · Row 347')
+    page.select_option('#month','2022-04')
+    expect(page.locator('#tiles strong').first).to_have_text('Unit conflict')
+    page.select_option('#metric','restoration')
+    expect(page.locator('#calendar a')).to_have_count(13)
+    expect(page.locator('#calendar .gap')).to_have_count(78)
+    expect(page.locator('#check')).to_contain_text('No critical')
+    page.click('.paths a:nth-child(2)')
+    expect(page.locator('#tiles strong').first).to_have_text('0%')
+    page.select_option('#month','2019-04')
+    expect(page.locator('#tiles strong').first).to_have_text('Text only')
+    expect(page.locator('#calendar a')).to_have_count(62)
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    with page.expect_download() as file:
+        page.click('#save')
+    data=json.loads(file.value.path().read_bytes())
+    assert data['selection']['metric']=='internet' and len(data['series']['rows'])==62
+    page.goto(base+'incidents/#metric=restoration&month=2021-03')
+    expect(page.locator('#alert')).to_be_visible()
+    expect(page.locator('#month')).to_have_value('2022-04')
+    page.emulate_media(media='print')
+    expect(page.locator('#calendar')).to_be_visible()
+    page.emulate_media(media='screen')
+    page.click('.views a[href="../"]')
+    expect(page.locator('#result')).to_have_text('64.66%')
+    page.route('**/editions/ssc-2026-10.json',lambda r:r.fulfill(status=503,body='unavailable'))
+    page.goto(base+'incidents/')
+    expect(page.locator('#pending')).to_contain_text('Could not load')
+    expect(page.locator('#source a[download]').first).to_be_visible()
+    assert not errors,errors
+    page.close()
+    static=browser.new_page(java_script_enabled=False,viewport={'width':width,'height':820})
+    static.goto(base+'incidents/')
+    expect(static.locator('#pending')).to_contain_text('44.44%')
+    expect(static.locator('noscript a')).to_be_visible()
+    static.close()
+    print(f'Incident comparisons and fallback passed at {width}px')
+
+
 def main():
     shots = ROOT / 'browser-checks'
     shots.mkdir(exist_ok=True)
@@ -83,6 +156,8 @@ def main():
             page.goto(base+'#service=invalid')
             expect(page.locator('#notice')).to_be_visible()
             assert not errors, errors
+            for width in (1280,320):
+                check_incidents(browser,base,shots,width)
             browser.close()
         server.shutdown()
         server.server_close()

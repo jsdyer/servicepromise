@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-CA" data-theme="cobalt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>Federal IT incidents and restoration targets · Service Promise</title>
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}incidents.css">
+  <script type="module" src="{{ASSET_PREFIX}}incidents.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a href="#main" class="skip">Skip to critical incident results</a>
+<header>
+  <nav aria-label="Site"><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; guide</a></nav>
+  <p class="kicker">Service Promise &nbsp; / &nbsp; Federal IT</p>
+  <h1>{{TITLE}}</h1>
+  <p class="intro">How often did Shared Services Canada resolve critical incidents within four hours?</p>
+  {{COMMITMENTS}}
+  <nav aria-label="Service Promise" class="views"><a href="../">Annual service standards</a><a href="./" aria-current="page">Federal IT incidents</a></nav>
+</header>
+<main id="main">
+  <section class="searchbox" aria-label="Indicator and month">
+    <div class="edition"><span>Historical release &nbsp;·&nbsp; April 2019 – October 2026</span><a id="source-link" href="#source">Source and limits</a></div>
+    <div id="pending">October 2026 · SSC reported resolving 44.44% of critical incidents under its control within four hours. The CSV lists a 60% target.</div>
+    <noscript>Enable JavaScript to explore other months, or <a href="../editions/ssc-2026-10.csv" download>download the original CSV</a>.</noscript>
+    <div id="controls" hidden>
+      <div class="selects">
+        <label>Indicator<select id="metric"></select></label>
+        <label>Month of report<select id="month"></select></label>
+        <label>Compare<select id="period"><option value="monthly">Single month</option><option value="cumulative">Fiscal year to date</option></select></label>
+      </div>
+      <p role="status" id="alert" hidden></p>
+      <p id="scope"></p>
+    </div>
+  </section>
+  <article id="result-panel" aria-labelledby="reading" hidden>
+    <div id="reading-box" aria-live="polite" aria-atomic="true">
+      <div class="result-top"><h2 id="reading"></h2><a id="permalink">Link to this view</a></div>
+      <div class="tiles" id="tiles"></div>
+      <p id="contrast"></p>
+      <p id="check" hidden></p>
+    </div>
+    <div class="evidence-line">
+      <a id="inspect" href="#evidence-row">Inspect source row</a>
+      <a href="../editions/ssc-2026-10.csv" download>Original CSV</a>
+      <button id="save" type="button">Download this series</button>
+    </div>
+    <section class="matrix" aria-labelledby="calendar-heading">
+      <h3 id="calendar-heading">Explore the fiscal years</h3>
+      <p id="coverage"></p>
+      <div id="legend"></div>
+      <div id="calendar"></div>
+      <p class="hint">Select a month for its figures. Each fiscal year starts in April. Months after October 2026 fall outside this edition.</p>
+    </section>
+    <section id="evidence-row" aria-label="Original row">
+      <h3 id="row-title" tabindex="-1"></h3>
+      <p id="metric-label"></p>
+      <dl id="original"></dl>
+      <p class="hint">Row numbers include the header. Use the metric, fiscal year and fiscal period to identify a record in the <a href="../editions/ssc-2026-10.csv" download>archived English CSV</a>.</p>
+    </section>
+  </article>
+  <article id="source" aria-labelledby="source-title">
+    <h2 id="source-title" tabindex="-1">How to read these figures</h2>
+    <p>Shared Services Canada (SSC) tracks five indicators in this release. The rows describe monthly performance. They do not identify individual outages, affected departments, causes, people affected or total downtime. A restoration percentage cannot tell you whether a website was available.</p>
+    <div class="paths">
+      <a href="#metric=ssc&amp;month=2026-10">Compare Octobers</a>
+      <a href="#metric=internet&amp;month=2019-08">See a reported 0%</a>
+      <a href="#metric=centres&amp;month=2026-10&amp;period=cumulative">Check a conflicting total</a>
+    </div>
+    <section id="annual" aria-labelledby="year-check">
+      <h3 id="year-check">Do the year-end figures agree?</h3>
+      <p>Two SSC publications give different figures for two of these three years. Compare the March cumulative result in the CSV with the annual figure for critical incidents under SSC control. Select a CSV value to inspect its source row.</p>
+      <table>
+        <caption>Share resolved within the service standard</caption>
+        <thead><tr><th scope="col">Fiscal year</th><th scope="col">March CSV</th><th scope="col">Annual report</th></tr></thead>
+        <tbody><!-- annual-rows --></tbody>
+      </table>
+      <p class="hint"><a href="SSC_REPORT_URL">2025–26 Departmental Results Report, Table 4</a> · November 6, 2026. The CSV was updated November 25. The sources do not explain the differences. The calendar above always uses the CSV.</p>
+    </section>
+    <details><summary>Monthly and cumulative results</summary>
+      <p>Percentages use the service windows printed in this CSV. The comparison shows distance from that reference, in percentage points. A monthly comparison cannot establish whether an annual commitment was met.</p>
+      <p>Fiscal year to date shows the publisher’s April-to-selected-month value. Incident denominators are unavailable, so the tool never averages percentages. The legacy email and data centre limits apply to the whole year. Their counts can overlap. Do not add the series.</p>
+      <p>Some totals disagree with the monthly counts. For example, in October 2026 the file reports one legacy data centre incident since April, while the seven monthly counts add to zero. The dashboard flags 16 such differences across the count series. It retains both figures without choosing a correction.</p>
+    </details>
+    <details><summary>Coverage and unusual source entries</summary>
+      <p>All five series have rows in 2019–20. The legacy data centre restoration series then appears only in April 2022. The enterprise internet series ends in May 2024. Gaps mean that the file has no row. We cannot tell from this file why coverage changed.</p>
+      <p>The English file sometimes uses “No Critical Incidents”, a spelling variant, or the shorter “No Critical”. We show a separate text marker and keep the source wording below the chart. A recorded 0% remains a numeric result. We leave two April 2022 cumulative counts unavailable because their cells include percent signs.</p>
+      <p>The date order changes, month spellings vary and some dates fall before month end. Fiscal Year and Fiscal Period determine the month. Dates are reporting labels. We treat decimal commas and decimal points alike. The French file has conflicting labels, so only the English file supplies these results.</p>
+    </details>
+    <details open><summary>Source files and licence</summary>
+      <p><a href="https://open.canada.ca/data/en/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1">Shared Services Canada · Critical Incidents</a> began March 18, 2020. This fixed edition contains 348 observations through October 2026. SSC updated the file November 25 and the catalogue November 27, 2026. CoolCode retrieved it December 18, 2026. Later releases may revise the series.</p>
+      <p><a href="https://open.canada.ca/data/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1/resource/63ad98ed-d163-4834-a532-29307e99da24/download/critical-incident-report-en-october-2026.csv">Publisher CSV</a> · <a href="../editions/ssc-2026-10.csv" download>Archived CSV</a> · <a href="../editions/ssc-2026-10.json" download>Normalized JSON</a> · <a href="{{SOURCE_URL}}/blob/main/scripts/ssc.py">Import method</a></p>
+      <p>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Independent presentation by CoolCode.</p>
+    </details>
+    <p class="hint">Selections stay in this browser and appear in the link fragment. The dashboard reads a fixed local copy and does not check live systems. {{ISSUE_LINK}}</p>
+  </article>
+</main>
+</body>
+</html>

@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from navigation import finish_navigation
 from search_metadata import add_search_metadata
+from ssc import build_incidents
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -114,7 +115,11 @@ def build(root=ROOT):
         marker = "<!-- common-use-links -->"
         if common and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
-        page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
+        nav = f'<nav aria-label="Common uses">{links}</nav>' if common else ""
+        if tool['id'] == 'servicepromise' and any(item['slug'] == 'incidents' for item in common):
+            nav = ('<nav class="views" aria-label="Service Promise">'
+                   '<a href="./" aria-current="page">Annual service standards</a>' + links + '</nav>')
+        page = page.replace(marker, nav)
         index.write_text(render_page(page, tool, "./"), encoding="utf-8")
         for entry in common:
             directory = stage / entry["slug"]
@@ -126,7 +131,10 @@ def build(root=ROOT):
                 raise ValueError("Common-use HTML must not be a symlink")
             preset = dict(tool, title=entry["title"], description=entry["description"],
                           url=f'{tool["url"]}{entry["slug"]}/')
-            body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
+            page = definition.read_text(encoding="utf-8")
+            if entry["slug"] == "incidents":
+                page = build_incidents(stage, page)
+            body = render_page(page, preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
         if is_coolcode(tool):
             finish_navigation(stage)

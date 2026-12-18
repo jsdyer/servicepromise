@@ -1,7 +1,7 @@
 {
   "id": "servicepromise",
   "title": "Service Promise",
-  "description": "Find a Canadian federal service in English or French and compare its published target with results by year and service channel.",
+  "description": "Compare federal service standards with annual results in English or French. Explore monthly critical IT incidents reported by Shared Services Canada.",
   "category": "explorers",
   "tags": [
     "Canada",
@@ -14,7 +14,13 @@
     "IRCC",
     "targets",
     "performance",
-    "federal services"
+    "federal services",
+    "Shared Services Canada",
+    "critical IT incidents",
+    "SSC",
+    "legacy data centres",
+    "enterprise internet outages",
+    "service restoration"
   ],
   "icon": "calendar-days",
   "url": "/servicepromise/",
@@ -23,8 +29,8 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Treasury Board’s GC Service Inventory supplies annual service records, published targets, reported performance and links to official services.",
-    "cadence": "Monthly",
+    "detail": "Treasury Board’s GC Service Inventory supplies annual service results. A separate Shared Services Canada release covers critical IT incidents from April 2019 through October 2026.",
+    "cadence": "Monthly inventory check · Fixed October 2026 IT edition",
     "probes": [
       {
         "label": "Federal service results checked",

@@ -1,9 +1,9 @@
 # Service Promise
 
-[Compare federal service standards](https://coolcode.ca/servicepromise/)
+[Compare federal service standards](https://coolcode.ca/servicepromise/) · [Federal IT incidents](https://coolcode.ca/servicepromise/incidents/)
 
 <!-- coolcode:guide -->
-Choose Passports, By mail and 2024–25. IRCC reported processing 490,138 of 758,062 applications within 20 business days, or 64.66% against a 90% target. Switch the fiscal year to compare all three domestic routes side by side. Select a route to review its wording and history. Search either official language by service name, department or ID. Open a study permit result to check processing estimates by country. A past result cannot predict an individual wait.
+Choose Passports, By mail and 2024–25 to compare 64.66% within 20 business days with a 90% target. Search in English or French. In Federal IT incidents, compare October 2026 with October 2025, then switch to fiscal year to date. The resolution percentages cannot measure website uptime.
 <!-- /coolcode:guide -->
 
 The first view uses the [IRCC passport mail record](https://coolcode.ca/servicepromise/#service=cic.SRV03049&year=2024-2025&standard=STAN00005628).
@@ -21,6 +21,30 @@ The [Treasury Board Secretariat GC Service Inventory](https://open.canada.ca/dat
 
 Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The transformed records are an independent presentation. Department pages control current application instructions and eligibility.
 
+## Historical federal IT incidents
+
+The separate [Federal IT incidents dashboard](https://coolcode.ca/servicepromise/incidents/) compares five indicators reported by Shared Services Canada (SSC). It uses the [Critical Incidents catalogue](https://open.canada.ca/data/en/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1), published March 18, 2020. The catalogue offers one rolling CSV in each official language. Their rows describe the same indicators. The October 2026 files were updated November 25, the metadata November 27 and downloaded December 18, 2026. Only the [English resource](https://open.canada.ca/data/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1/resource/63ad98ed-d163-4834-a532-29307e99da24/download/critical-incident-report-en-october-2026.csv) supplies the figures. The [French resource](https://open.canada.ca/data/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1/resource/2d0032c2-1791-495d-82d7-c9af2ef201d7/download/critical-incident-report-fr-octobre-2026.csv) contains contradictory labels, including an October percentage associated with a legacy email count.
+
+[Check October 2026](https://coolcode.ca/servicepromise/incidents/#metric=ssc&month=2026-10&period=monthly). In English CSV row 349, SSC reported resolving 44.44% of critical incidents under its control within four hours, 15.56 percentage points below the CSV reference of 60%. October 2025 was 81.82%, a difference of 37.38 points. Choose Fiscal year to date to compare the publisher’s April–October values (53.19% in 2026 and 56.72% in 2025). Underlying volumes are unavailable. Do not average the monthly percentages or infer how long any online service was unavailable.
+
+| Dashboard key | CSV measure | Rows | Observed months | CSV target |
+| --- | --- | ---: | --- | --- |
+| ssc | Resolution of SSC-controlled critical incidents | 91 | Apr 2019–Oct 2026 | 60% within 4 hours |
+| email | Critical incidents affecting legacy email | 91 | Apr 2019–Oct 2026 | Under 90 per year |
+| centres | Critical incidents affecting legacy data centres | 91 | Apr 2019–Oct 2026 | Under 20 per year |
+| internet | Restoration of critical enterprise internet outages | 62 | Apr 2019–May 2024 | 99.5% within 4 hours |
+| restoration | Restoration of critical incidents affecting legacy data centres | 13 | Apr 2019–Mar 2020 and Apr 2022 only | 50% within 12 hours |
+
+The catalogue links no separate data dictionary. The [DataStore schema](https://open.canada.ca/data/api/3/action/datastore_search?resource_id=63ad98ed-d163-4834-a532-29307e99da24&limit=1) types all nine source columns as text. The metric and target columns define the comparison in this specific release. We also checked [Table 4 in SSC’s 2025–26 Departmental Results Report](https://www.canada.ca/en/shared-services/corporate/about-us/transparency/departmental-results-reports/2025-26/departmental-results-report-2025-26.html#fn8-rf), published November 6, 2026. Its annual figures for the same labelled indicator are 56.04%, 55.04% and 54.81% for 2023–24 through 2025–26 respectively. The March CSV fiscal-to-date values are 55.80%, 55.04% and 57.81%. The sources do not explain the discrepancies. The tool displays the annual report alongside the CSV without replacing either value.
+
+- The [archived CSV](https://coolcode.ca/servicepromise/editions/ssc-2026-10.csv) preserves the publisher’s exact bytes. The [normalized JSON](https://coolcode.ca/servicepromise/editions/ssc-2026-10.json) retains dataset and resource IDs, dates, URLs, SHA-256, source row numbers including the header, unmodified labels and source values. There are no individual incident IDs. Use Metric + Fiscal Year + Fiscal Period as the observation key. The fiscal year starts in April.
+- The source changes date order and percentage punctuation. Month labels include spelling variants. The importer checks the month against both date formats and keeps the original Date and Month. Dates identify the reporting period, not the day of an outage. Percentages use percentage units whether the percent sign appears or not.
+- “No Critical Incidents” and its spelling variants, including “No Critical”, remain text-only observations. [A reported zero](https://coolcode.ca/servicepromise/incidents/#metric=internet&month=2019-08) is numeric. A missing observation has no row. We do not interpolate, combine series or infer a service was discontinued.
+- The two count series contain percentages in their April 2022 cumulative fields. We keep those strings without converting units. When all months from April contain numeric counts, the tool compares their sum with the stated cumulative count. It flags 10 data centre and 6 email discrepancies. In [October 2026](https://coolcode.ca/servicepromise/incidents/#metric=centres&month=2026-10&period=cumulative), seven monthly data centre counts total zero, but SSC reports one year to date. These differences are unresolved.
+- The dashboard loads one local file. Filters run in the browser. Share links encode the key, month and column in a fragment. The selected-series download contains the full history for that one indicator and the source details.
+
+Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The licence permits retaining and adapting the released indicators with attribution. This independent presentation makes no claim of endorsement.
+
 ## Link to another tool
 
 The fragment accepts service=DEPARTMENT.SERVICE_ID, optional year=YYYY-YYYY, standard=STANDARD_ID and lang=fr. Missing year selects that service's newest period. An unavailable explicit record shows a notice. An inbound q parameter opens search for a public term, for example [search study permits](https://coolcode.ca/servicepromise/#q=study%20permit).
@@ -33,6 +57,16 @@ The fragment accepts service=DEPARTMENT.SERVICE_ID, optional year=YYYY-YYYY, sta
 Edit web/config.json. Add an object in examples with label and service, optionally year and standard. For example, add {"label":"Work permits","service":"cic.SRV03051"}. The first entry opens on a fresh visit. Any valid identifier in the two files is searchable regardless of the examples. Adjust resultsPerPage with a positive integer. Review sample-specific browser tests if changing the default. To add a cross-tool route edit related() in web/model.mjs and test the receiving tool.
 
 If the publisher changes resource IDs, update both sources URLs and validate headers and channel codes before publication. The minimumServices and minimumStandards checks guard against truncated files. A disappearing year or loss of more than 10% of standards also blocks refresh. Review a schema change before accepting it. Source check time is UTC and separate from fiscal coverage. Git history retains earlier accepted snapshots.
+
+### Update the separate IT edition
+
+Run `python3 scripts/ssc.py` to look up the public catalogue and check the English CSV against the reviewed snapshot. This optional read-only command checks resource identity, licence, byte length, structure, coverage, units, thresholds and digest. It never replaces a file. The monthly Service Inventory workflow continues to update only annual service standards. The historical IT edition requires human review because of the coverage changes, mixed units, label discrepancies and conflicting cumulative totals.
+
+For a new edition, retrieve the English CSV via the resource URL returned by the [catalogue API](https://open.canada.ca/data/api/3/action/package_show?id=62f76982-ee86-43f5-90d5-146d9eeeded1). Save its original bytes under a new dated filename in `web/editions/`. Preserve the prior file. Check against the French edition and DataStore results. Review the source metadata, digest, expected coverage, original labels and units in `scripts/ssc.py` before updating them. Keep old JSON downloads reproducible by retaining the preceding normalized edition under its dated filename when advancing the builder. Update the edition and caveats in `common-pages/`, the dated fetch and labels in `web/incidents.mjs`, the calculations and tests, this guide and `tool.json` together. Keep the incident path and source row links distinct from annual inventory IDs.
+
+Run the offline checks below. Open the built `incidents/` route at desktop and phone widths. Verify the monthly and fiscal comparisons, source row links, downloadable files, coverage gaps and retained historical editions against upstream data. Publish through the existing Pages workflow. Synchronize the catalogue, README and incident use case in the hub and repeat browser checks on the deployed site.
+
+### Test and publish
 
 Run these commands with Python 3.12 and Node 24 from the repository root.
 
